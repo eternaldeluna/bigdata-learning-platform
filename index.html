@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="数智课堂：大数据技术原理与应用学习平台。包含教材精读、AI 视频课、AI 学习助教、习题训练、学情评估与实验资源。">
+  <title>学习总览 · 数智课堂</title>
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("bigdata-learning-os-v1") || "{}");
+        var pref = (saved.settings && saved.settings.theme) || "auto";
+        var hour = new Date().getHours();
+        var theme = pref === "light" || pref === "dark" ? pref : (hour >= 6 && hour < 18 ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (err) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <div class="ambient" aria-hidden="true"><span class="ambient-a"></span><span class="ambient-b"></span><span class="ambient-grid"></span></div>
+
+  <header class="app-header" id="topbar">
+    <div class="app-header-inner">
+      <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="打开导航">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <a class="brand" href="#/home" aria-label="数智课堂 · 返回学习总览">
+        <span class="brand-mark"><span>BD</span><i></i></span>
+        <span class="brand-copy"><b>数智课堂</b><small>BIG DATA LEARNING OS</small></span>
+      </a>
+
+      <nav class="top-nav" id="sideNav" aria-label="主导航"></nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-search" id="searchTrigger" aria-label="搜索课程内容，快捷键 Ctrl K">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span>搜索</span><kbd>Ctrl K</kbd>
+        </button>
+        <a class="header-stat" href="#/assessment" title="查看学情与连续学习天数">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-2.8-1.5-5-4-7 .1 2-.6 3.4-2 4.3.3-2.7-.8-5.2-3.6-7.3.2 2.8-2.4 5.5-2.4 9.5 0 4.3 2 7.5 5 7.5Z"/></svg>
+          <b id="topStreakValue">0</b><span>天</span>
+        </a>
+        <button type="button" class="header-theme" id="themeToggle" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="ico theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ico theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z"/></svg>
+          <span id="themeToggleText">深色</span>
+        </button>
+        <button type="button" class="icon-btn header-icon" data-open-settings aria-label="打开学习设置" title="学习设置">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <a class="header-profile" href="#/assessment" aria-label="查看我的学习评估">
+          <span class="profile-avatar" id="profileAvatar">学</span>
+          <span class="profile-copy"><b id="profileName">学习者</b><span id="profileLevel">Lv.1 · 数据探索者</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div><b>数智课堂</b><span>大数据技术原理与应用 · 学习平台</span></div>
+    <p>教材依据：林子雨《大数据技术原理与应用（第 3 版）》。课程文本、视频与实验资料由 <a href="https://bigdata-course.surge.sh/" target="_blank" rel="noopener">课程资源页</a> 提供，仅用于课程学习。</p>
+    <span class="footer-status"><i></i> LOCAL FIRST · 数据保存在本机</span>
+  </footer>
+
+  <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" tabindex="-1" aria-label="关闭导航"></button>
+  <aside class="mobile-drawer" id="sidebar" aria-label="移动端导航">
+    <div class="mobile-drawer-head">
+      <a class="brand" href="#/home" aria-label="数智课堂 · 返回学习总览">
+        <span class="brand-mark"><span>BD</span><i></i></span>
+        <span class="brand-copy"><b>数智课堂</b><small>BIG DATA LEARNING OS</small></span>
+      </a>
+      <button type="button" class="icon-btn" data-close-sidebar aria-label="关闭导航">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="学习模块"></nav>
+    <div class="side-progress" id="sideProgress"></div>
+    <div class="mobile-drawer-foot"><span class="live-dot"></span>学习数据仅保存在当前浏览器</div>
+  </aside>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="modalRoot" aria-hidden="true"></div>
+
+  <noscript><div class="noscript">请启用 JavaScript 后浏览「数智课堂」。</div></noscript>
+
+  <script src="course-data.js?v=5"></script>
+  <script src="questions.js?v=5"></script>
+  <script src="knowledge.js?v=5"></script>
+  <script src="ui.js?v=5"></script>
+  <script src="tutor.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
+
